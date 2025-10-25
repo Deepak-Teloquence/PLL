@@ -1,0 +1,81 @@
+Your Final Design Values:
+text
+parameter real Rz = 56.0;        // 56 Ω
+parameter real Cz = 100.0e-9;    // 100 nF
+parameter real Cp = 1.0e-9;      // 1 nF
+Fixed Parameters:
+	I_CP = 10 mA
+	K_VCO = 6 MHz/V
+	N = 1 (no divider)
+	f_ref = 50 MHz
+	V_ctrl range = -1V to +1V (2V total)
+________________________________________
+COMPLETE PLL PARAMETERS - FINAL
+1. Loop Bandwidth
+BW=(I_CP×K_VCO×R_z)/(2π×N)=(0.01×6×10^6×56)/2π
+Loop Bandwidth = 534.8 kHz ✅
+________________________________________
+2. Natural Frequency
+f_n=1/2π √((I_CP×K_VCO)/(N×C_z ))=1/2π √((0.01×6×10^6)/(100×10^(-9) ))
+Natural Frequency = 123.3 kHz
+________________________________________
+3. Damping Factor
+ζ=R_z/2 √((I_CP×K_VCO×C_z)/N)=56/2 √(0.01×6×10^6×100×10^(-9) )
+Damping Factor = 2.17 (Slightly overdamped)
+________________________________________
+4. Phase Margin
+PM=arctan⁡(2ζ)=arctan⁡(4.34)
+Phase Margin = 77° ✅ (Excellent stability!)
+________________________________________
+5. Zero Frequency
+f_z=1/(2πR_z C_z )=1/(2π×56×100×10^(-9) )
+Zero Frequency = 28.4 kHz
+________________________________________
+6. Pole Frequency
+f_p=1/(2πR_z C_p )=1/(2π×56×1×10^(-9) )
+Pole Frequency = 2.84 MHz ✅
+________________________________________
+7. Filter Frequency Relationship
+f_z<BW<f_p
+28.4" " kHz<534.8" " kHz<2.84" " MHz ✅
+Perfect order!
+________________________________________
+8. Lock Range (Hold Range)
+Δf_lock=±K_VCO×V_(ctrl,max)=±6×10^6×2
+Lock Range = ±12 MHz (38 MHz to 62 MHz)
+________________________________________
+9. Capture Range (Pull-in Range)
+Δf_capture≈√(2×BW×Δf_lock )=√(2×534.8×10^3×12×10^6 )
+Capture Range ≈ ±3.58 MHz (46.4 MHz to 53.6 MHz)
+________________________________________
+10. Lock Time (Settling Time)
+t_lock≈4×R_z×C_z=4×56×100×10^(-9)
+Lock Time ≈ 22.4 μs ✅
+Alternative formula:
+t_lock≈4.6/(ζ×ω_n )≈2.7" " μs
+Practical Lock Time: 20-25 μs
+________________________________________
+11. Bandwidth Ratios
+BW/f_ref ratio:
+(534.8" " kHz)/(50" " MHz)=1.07%
+✅ Perfect! (Typical: 0.1-2%)
+Zero/BW ratio:
+(28.4" " kHz)/(534.8" " kHz)=0.053=1/18.8
+✅ Zero at BW/18.8 (Good - typically BW/10 to BW/100)
+Pole/BW ratio:
+(2.84" " MHz)/(534.8" " kHz)=5.3
+✅ Pole at 5.3×BW (Excellent - should be >3×BW)
+________________________________________
+PERFORMANCE SUMMARY TABLE
+Parameter	Value	Typical Range	Status
+Loop Bandwidth	534.8 kHz	50 kHz - 1 MHz	✅ 1.07% of f_ref
+Natural Frequency	123.3 kHz	~BW/2 to BW	✅ Good
+Damping Factor	2.17	0.5 - 2.0	⚠️ Slightly high
+Phase Margin	77°	45° - 65°	✅ Excellent!
+Zero Frequency	28.4 kHz	BW/10 to BW/100	✅ BW/18.8
+Pole Frequency	2.84 MHz	>3×BW	✅ 5.3×BW
+Lock Range	±12 MHz	Depends on VCO	✅ Wide
+Capture Range	±3.58 MHz	< Lock range	✅ Good
+Lock Time	22.4 μs	10-100 μs	✅ Fast!
+BW/f_ref	1.07%	<2%	✅ Optimal!
+
